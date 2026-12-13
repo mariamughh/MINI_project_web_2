@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omorfi Cafe | Reserve</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container bar" aria-label="Main">
+      <a class="brand" href="index.html"><b>Omorfi</b><span lang="el">Όμορφη</span></a>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="story.html">Our story</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a class="active" aria-current="page" href="reserve.html">Reserve</a></li>
+        <li><button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Light mode</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-band">
+      <div class="container">
+        <h1>Reserve a table</h1>
+        <p class="lede">Tell us when you are coming and we will keep a seat ready.</p>
+      </div>
+      <div class="meander" aria-hidden="true"></div>
+    </section>
+
+    <section class="section">
+      <div class="container split even">
+        <form action="#" method="post" id="reserve-form" novalidate>
+          <div class="full">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required>
+          </div>
+
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+
+          <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="enter your password" minlength="8" required>
+          </div>
+
+          <div>
+            <label for="guests">Number of guests</label>
+            <input type="number" id="guests" name="guests" min="1" max="20" value="2">
+          </div>
+
+          <div>
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+
+          <fieldset class="full">
+            <legend>Where would you like to sit?</legend>
+            <label><input type="radio" name="seat" value="indoor" checked>Inside</label>
+            <label><input type="radio" name="seat" value="terrace">Terrace</label>
+            <label><input type="radio" name="seat" value="window">By the window</label>
+          </fieldset>
+
+          <fieldset class="full">
+            <legend>What are you craving?</legend>
+            <label><input type="checkbox" name="craving" value="coffee">Greek coffee</label>
+            <label><input type="checkbox" name="craving" value="cold">Cold coffee</label>
+            <label><input type="checkbox" name="craving" value="sweets">Sweets</label>
+            <label><input type="checkbox" name="craving" value="breakfast">Breakfast set</label>
+          </fieldset>
+
+          <div class="full">
+                      <label for="occasion">Occasion</label>
+                      <select id="occasion" name="occasion" required>
+                          <option value="" disabled selected hidden>Select an occasion...</option>
+                          <option value="date">Romantic date</option>
+                          <option value="casual">Just coffee</option>
+                          <option value="birthday">Birthday</option>
+                          <option value="meeting">Meeting</option>
+                          <option value="study">Study session</option>
+                     </select>
+          </div>
+
+
+          <div class="full">
+            <label for="notes">Special requests</label>
+            <textarea id="notes" name="notes" rows="5" placeholder="Allergies, decorations, anything else we should know"></textarea>
+          </div>
+
+          <input class="btn btn-gold" type="submit" value="Reserve my table">
+          <p id="form-message" class="full" role="status"></p>
+        </form>
+
+        <div>
+          <h2 class="key">Before you come</h2>
+          <details open>
+            <summary>Do you take walk-ins?</summary>
+            <p>Yes. Booking only guarantees you a seat on busy weekends</p>
+          </details>
+          <details>
+            <summary>Can I change my booking?</summary>
+            <p>Call us at least two hours before and we will move it for you</p>
+          </details>
+          <details>
+            <summary>Do you have vegan options?</summary>
+            <p>Every coffee can be made with oat milk, and our koulouri is vegan</p>
+          </details>
+
+          <h2 class="key bookings-title">Your bookings</h2>
+          <p id="booking-empty" class="hint">No bookings yet.</p>
+          <ul id="booking-list"></ul>
+        </div>
+
+        <template id="booking-template">
+          <li>
+            <div class="booking-info">
+              <b class="b-name"></b>
+              <span class="b-details"></span>
+            </div>
+            <button type="button" class="remove" aria-label="Cancel booking">&times;</button>
+          </li>
+        </template>
+      </div>
+    </section>
+  </main>
+
+  <a class="to-top" href="#top" aria-label="Back to top">&uarr;</a>
+
+  <footer>
+    <div class="meander" aria-hidden="true"></div>
+    <div class="foot">
+      <div>
+        <p class="brand-foot">Omorfi</p>
+        <p>the taste of greece</p>
+      </div>
+      <div>
+        <p>12 Garden Street, City Center</p>
+      </div>
+      <div>
+        <p><a href="reserve.html">Reserve a table</a></p>
+        <p>© 2026 Omorfi Cafe</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

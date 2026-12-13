@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omorfi Cafe | Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container bar" aria-label="Main">
+      <a class="brand" href="index.html"><b>Omorfi</b><span lang="el">Όμορφη</span></a>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="story.html">Our story</a></li>
+        <li><a class="active" aria-current="page" href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="reserve.html">Reserve</a></li>
+        <li><button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Light mode</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-band">
+      <div class="container">
+        <h1>Menu</h1>
+        <p class="lede">Prices are in euros. Everything is made fresh in the morning.</p>
+      </div>
+      <div class="meander" aria-hidden="true"></div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="menu-tools">
+          <label for="search">Search the menu</label>
+          <input type="search" id="search" placeholder="Try: coffee, baklava, frapp&eacute;...">
+          <p id="no-results" class="hint" hidden>Nothing on the menu matches your search.</p>
+          <p class="hint">Tap a price to add that drink or sweet to your order. Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to clear.</p>
+        </div>
+
+        <div id="menu-area">
+        <div class="table-wrap">
+          <table>
+            <caption>Coffee and cold drinks</caption>
+            <thead>
+              <tr>
+                <th rowspan="2">Type</th>
+                <th rowspan="2">Drink</th>
+                <th colspan="3">Price by size</th>
+              </tr>
+              <tr>
+                <th>Small</th>
+                <th>Medium</th>
+                <th>Large</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="2" class="group">Hot</td>
+                <td class="item">Greek coffee (Ελληνικός)</td>
+                <td><button type="button" class="add" data-name="Greek coffee (Ελληνικός)" data-size="Small" data-price="2.80">&euro;2.80</button></td>
+                <td><button type="button" class="add" data-name="Greek coffee (Ελληνικός)" data-size="Medium" data-price="3.40">&euro;3.40</button></td>
+                <td><button type="button" class="add" data-name="Greek coffee (Ελληνικός)" data-size="Large" data-price="4.00">&euro;4.00</button></td>
+              </tr>
+              <tr>
+                <td class="item">Greek coffee with cardamom</td>
+                <td><button type="button" class="add" data-name="Greek coffee with cardamom" data-size="Small" data-price="3.20">&euro;3.20</button></td>
+                <td><button type="button" class="add" data-name="Greek coffee with cardamom" data-size="Medium" data-price="3.80">&euro;3.80</button></td>
+                <td><button type="button" class="add" data-name="Greek coffee with cardamom" data-size="Large" data-price="4.40">&euro;4.40</button></td>
+              </tr>
+              <tr>
+                <td rowspan="3" class="group">Cold</td>
+                <td class="item">Frapp&eacute; (Φραπέ)</td>
+                <td><button type="button" class="add" data-name="Frappé (Φραπέ)" data-size="Small" data-price="3.50">&euro;3.50</button></td>
+                <td><button type="button" class="add" data-name="Frappé (Φραπέ)" data-size="Medium" data-price="4.00">&euro;4.00</button></td>
+                <td><button type="button" class="add" data-name="Frappé (Φραπέ)" data-size="Large" data-price="4.50">&euro;4.50</button></td>
+              </tr>
+              <tr>
+                <td class="item">Freddo espresso</td>
+                <td><button type="button" class="add" data-name="Freddo espresso" data-size="Small" data-price="3.80">&euro;3.80</button></td>
+                <td><button type="button" class="add" data-name="Freddo espresso" data-size="Medium" data-price="4.30">&euro;4.30</button></td>
+                <td><button type="button" class="add" data-name="Freddo espresso" data-size="Large" data-price="4.80">&euro;4.80</button></td>
+              </tr>
+              <tr>
+                <td class="item">Freddo cappuccino</td>
+                <td><button type="button" class="add" data-name="Freddo cappuccino" data-size="Small" data-price="4.20">&euro;4.20</button></td>
+                <td><button type="button" class="add" data-name="Freddo cappuccino" data-size="Medium" data-price="4.70">&euro;4.70</button></td>
+                <td><button type="button" class="add" data-name="Freddo cappuccino" data-size="Large" data-price="5.20">&euro;5.20</button></td>
+              </tr>
+              <tr>
+                <td colspan="5" class="note">Greek coffee sweetness: <em>sketo</em> (none), <em>metrio</em> (medium) or <em>glyko</em> (sweet). Oat milk is &euro;0.50 extra.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Sweets and bakes</caption>
+            <tr>
+              <th>Item</th>
+              <th>What is in it</th>
+              <th>Price</th>
+            </tr>
+            <tr>
+              <td class="item">Loukoumades</td>
+              <td class="item">Honey puffs with walnuts and cinnamon</td>
+              <td><button type="button" class="add" data-name="Loukoumades" data-size="" data-price="6.50">&euro;6.50</button></td>
+            </tr>
+            <tr>
+              <td class="item">Baklava</td>
+              <td class="item">Phyllo, walnuts and honey syrup</td>
+              <td><button type="button" class="add" data-name="Baklava" data-size="" data-price="5.50">&euro;5.50</button></td>
+            </tr>
+            <tr>
+              <td class="item">Galaktoboureko</td>
+              <td class="item">Semolina custard in crisp phyllo</td>
+              <td><button type="button" class="add" data-name="Galaktoboureko" data-size="" data-price="6.00">&euro;6.00</button></td>
+            </tr>
+            <tr>
+              <td class="item">Greek yogurt</td>
+              <td class="item">Thick yogurt with thyme honey</td>
+              <td><button type="button" class="add" data-name="Greek yogurt" data-size="" data-price="5.00">&euro;5.00</button></td>
+            </tr>
+            <tr>
+              <td class="item">Koulouri</td>
+              <td class="item">Sesame bread ring</td>
+              <td><button type="button" class="add" data-name="Koulouri" data-size="" data-price="1.80">&euro;1.80</button></td>
+            </tr>
+            <tr>
+              <td colspan="2" class="group">Breakfast set: any coffee, a koulouri and a yogurt</td>
+              <td><button type="button" class="add" data-name="Breakfast set" data-size="" data-price="9.50">&euro;9.50</button></td>
+            </tr>
+          </table>
+        </div>
+        </div>
+
+        <div class="cart" id="cart">
+          <h2 class="key">Your order <span class="badge" id="cart-count">0</span></h2>
+          <p id="cart-empty" class="hint">Your order is empty.</p>
+          <ul id="cart-list"></ul>
+          <p class="cart-total">Total: <b id="cart-total">&euro;0.00</b></p>
+          <button type="button" class="btn btn-line" id="clear-cart">Clear order</button>
+        </div>
+
+        <template id="cart-item-template">
+          <li>
+            <span class="cart-name"></span>
+            <span class="cart-qty"></span>
+            <span class="cart-price"></span>
+            <button type="button" class="remove" aria-label="Remove one">&times;</button>
+          </li>
+        </template>
+      </div>
+    </section>
+  </main>
+
+  <a class="to-top" href="#top" aria-label="Back to top">&uarr;</a>
+
+  <footer>
+    <div class="meander" aria-hidden="true"></div>
+    <div class="foot">
+      <div>
+        <p class="brand-foot">Omorfi</p>
+        <p>the taste of greece</p>
+      </div>
+      <div>
+        <p>12 Garden Street, City Center</p>
+      </div>
+      <div>
+        <p><a href="reserve.html">Reserve a table</a></p>
+        <p>© 2026 Omorfi Cafe</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
