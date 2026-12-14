@@ -1,20 +1,18 @@
-// ALL PAGES: dark / light theme button
+// ALL PAGES dark / light theme button
 const themeButton = document.getElementById("theme-toggle");
 
 function applyTheme(isLight) {
   document.body.classList.toggle("light", isLight);
   themeButton.textContent = isLight ? "Dark mode" : "Light mode";
   themeButton.setAttribute("aria-pressed", String(isLight));
-  localStorage.setItem("omorfiTheme", isLight ? "light" : "dark");
-}
+  localStorage.setItem("omorfiTheme", isLight ? "light" : "dark"); }
 
 themeButton.addEventListener("click", function () {
-  applyTheme(!document.body.classList.contains("light"));
-});
+  applyTheme(!document.body.classList.contains("light")); });
 
 applyTheme(localStorage.getItem("omorfiTheme") === "light");
 
-// MENU PAGE (menu.html): search and order
+// MENU PAGE  search and order
 const menuArea = document.getElementById("menu-area");
 
 if (menuArea) {
@@ -26,8 +24,7 @@ if (menuArea) {
   let cart = JSON.parse(localStorage.getItem("omorfiCart")) || [];
 
   function saveCart() {
-    localStorage.setItem("omorfiCart", JSON.stringify(cart));
-  }
+    localStorage.setItem("omorfiCart", JSON.stringify(cart)); }
 
   function renderCart() {
     cartList.innerHTML = "";
@@ -48,8 +45,7 @@ if (menuArea) {
       fragment.append(li);
 
       total += item.price * item.qty;
-      count += item.qty;
-    });
+      count += item.qty; });
 
     cartList.append(fragment);
     document.getElementById("cart-count").textContent = count;
@@ -58,8 +54,7 @@ if (menuArea) {
     const hasItems = cartList.children.length > 0;
     document.getElementById("cart-empty").hidden = hasItems;
     document.getElementById("clear-cart").hidden = !hasItems;
-    saveCart();
-  }
+    saveCart(); }
 
   menuArea.addEventListener("click", function (e) {
     const button = e.target.closest(".add");
@@ -74,13 +69,11 @@ if (menuArea) {
     if (found) {
       found.qty++;
     } else {
-      cart.push({ id: id, name: name, size: size, price: price, qty: 1 });
-    }
+      cart.push({ id: id, name: name, size: size, price: price, qty: 1 }); }
     renderCart();
 
     button.classList.toggle("added");
-    setTimeout(function () { button.classList.toggle("added"); }, 400);
-  });
+    setTimeout(function () { button.classList.toggle("added"); }, 400); });
 
   cartList.addEventListener("click", function (e) {
     if (!e.target.matches(".remove")) return;
@@ -88,19 +81,16 @@ if (menuArea) {
     const item = cart.find(function (i) { return i.id === id; });
     item.qty--;
     if (item.qty === 0) {
-      cart = cart.filter(function (i) { return i.id !== id; });
-    }
-    renderCart();
-  });
+      cart = cart.filter(function (i) { return i.id !== id; }); }
+    renderCart(); });
 
   document.getElementById("clear-cart").addEventListener("click", function () {
     cart = [];
-    renderCart();
-  });
+    renderCart(); });
 
   searchBox.addEventListener("input", function () {
     const query = searchBox.value.trim().toLowerCase();
-    const rows = document.querySelectorAll("#menu-area tr");
+    const rows = menuArea.querySelectorAll("tr");
     let shown = 0;
 
     rows.forEach(function (row) {
@@ -109,29 +99,22 @@ if (menuArea) {
       const text = row.textContent.toLowerCase();
       const match = text.includes(query);
       row.style.display = match ? "" : "none";
-      if (match) shown++;
-    });
-    noResults.hidden = shown > 0;
-  });
+      if (match) shown++; });
+    noResults.hidden = shown > 0; });
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "/" && document.activeElement !== searchBox) {
       e.preventDefault();
-      searchBox.focus();
-    }
-  });
+      searchBox.focus(); } });
   searchBox.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       searchBox.value = "";
-      searchBox.dispatchEvent(new Event("input"));
-    }
-  });
+      searchBox.dispatchEvent(new Event("input")); } });
 
-  renderCart();
-}
+  renderCart(); }
 
-// RESERVE PAGE (reserve.html): booking form and saved bookings
-const form = document.querySelector("#reserve-form");
+// RESERVE PAGE  booking form and saved bookings
+const form = document.getElementById("reserve-form");
 
 if (form) {
   const bookingList = document.getElementById("booking-list");
@@ -141,8 +124,7 @@ if (form) {
   let bookings = JSON.parse(localStorage.getItem("omorfiBookings")) || [];
 
   function saveBookings() {
-    localStorage.setItem("omorfiBookings", JSON.stringify(bookings));
-  }
+    localStorage.setItem("omorfiBookings", JSON.stringify(bookings)); }
 
   function renderBookings() {
     bookingList.innerHTML = "";
@@ -154,13 +136,11 @@ if (form) {
       clone.querySelector(".b-name").textContent = b.name;
       clone.querySelector(".b-details").textContent =
         b.date + " - " + b.guests + " guest(s) - " + b.seat + " - " + b.occasion;
-      fragment.append(clone);
-    });
+      fragment.append(clone); });
 
     bookingList.append(fragment);
     document.getElementById("booking-empty").hidden = bookings.length > 0;
-    saveBookings();
-  }
+    saveBookings(); }
 
   function showError(input, text) {
     input.classList.add("invalid");
@@ -170,23 +150,18 @@ if (form) {
     if (!error || !error.classList.contains("error")) {
       error = document.createElement("span");
       error.className = "error";
-      input.after(error);
-    }
-    error.textContent = text;
-  }
+      input.after(error); }
+    error.textContent = text; }
 
   function clearError(input) {
     input.classList.remove("invalid");
     input.removeAttribute("aria-invalid");
     const error = input.nextElementSibling;
     if (error && error.classList.contains("error")) {
-      error.remove();
-    }
-  }
+      error.remove(); } }
 
   form.addEventListener("input", function (e) {
-    if (e.target.classList.contains("invalid")) clearError(e.target);
-  });
+    if (e.target.classList.contains("invalid")) clearError(e.target); });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -207,32 +182,26 @@ if (form) {
 
     if (name === "") {
       showError(form.elements["name"], "Please enter your full name.");
-      valid = false;
-    }
+      valid = false; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       showError(form.elements["email"], "Please enter a valid email, like you@example.com.");
-      valid = false;
-    }
+      valid = false; }
     if (!Number.isInteger(guests) || guests < 1 || guests > 20) {
       showError(form.elements["guests"], "Guests must be a number from 1 to 20.");
-      valid = false;
-    }
+      valid = false; }
     if (date === "") {
       showError(form.elements["date"], "Please choose a date.");
       valid = false;
     } else if (date < today) {
       showError(form.elements["date"], "The date cannot be in the past.");
-      valid = false;
-    }
+      valid = false; }
     if (!occasion) {
       showError(form.elements["occasion"], "Please select an occasion.");
-      valid = false;
-    }
+      valid = false; }
 
     if (!valid) {
       message.textContent = "Please fix the highlighted fields.";
-      return;
-    }
+      return; }
 
     bookings.push({
       id: Date.now(),
@@ -243,22 +212,18 @@ if (form) {
       seat: data.get("seat"),
       occasion: occasion,
       cravings: data.getAll("craving"),
-      notes: data.get("notes")
-    });
+      notes: data.get("notes") });
     renderBookings();
 
     form.reset();
     message.textContent = "Thank you " + name + "! Your table is booked for " + date + ".";
-    message.classList.add("ok");
-  });
+    message.classList.add("ok"); });
 
   bookingList.addEventListener("click", function (e) {
     if (!e.target.matches(".remove")) return;
     const li = e.target.closest("li");
     const id = Number(li.dataset.id);
     bookings = bookings.filter(function (b) { return b.id !== id; });
-    renderBookings();
-  });
+    renderBookings(); });
 
-  renderBookings();
-}
+  renderBookings(); }
